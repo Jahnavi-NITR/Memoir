@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memoir - Your Thinking Space</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">m.</div>
+            <span>memoir</span>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="navigation" aria-label="Workspace">
+            <button class="nav-item active" data-view="all">
+                <img class="ico" data-icon="notes" alt="">
+                <span class="nav-text">All Notes</span>
+                <span class="nav-count" id="all-count">0</span>
+            </button>
+
+            <button class="nav-item" data-view="favorites">
+                <img class="ico" data-icon="heart" alt="">
+                <span class="nav-text">Favorites</span>
+                <span class="nav-count" id="favorite-count">0</span>
+            </button>
+
+            <button class="nav-item" data-view="pinned">
+                <img class="ico" data-icon="pin" alt="">
+                <span class="nav-text">Pinned</span>
+                <span class="nav-count" id="pinned-count">0</span>
+            </button>
+
+            <button class="nav-item" data-view="recent">
+                <img class="ico" data-icon="clock" alt="">
+                <span class="nav-text">Recently Edited</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-label categories-label">CATEGORIES</div>
+
+        <nav class="navigation" aria-label="Categories">
+            <button class="nav-item" data-category="Personal">
+                <span class="category-dot green"></span>
+                <span class="nav-text">Personal</span>
+                <span class="nav-count" data-cat-count="Personal">0</span>
+            </button>
+
+            <button class="nav-item" data-category="Study">
+                <span class="category-dot yellow"></span>
+                <span class="nav-text">Study</span>
+                <span class="nav-count" data-cat-count="Study">0</span>
+            </button>
+
+            <button class="nav-item" data-category="Work">
+                <span class="category-dot blue"></span>
+                <span class="nav-text">Work</span>
+                <span class="nav-count" data-cat-count="Work">0</span>
+            </button>
+
+            <button class="nav-item" data-category="Ideas">
+                <span class="category-dot pink"></span>
+                <span class="nav-text">Ideas</span>
+                <span class="nav-count" data-cat-count="Ideas">0</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-item" data-view="trash">
+                <img class="ico" data-icon="trash" alt="">
+                <span class="nav-text">Trash</span>
+                <span class="nav-count" id="trash-count">0</span>
+            </button>
+
+            <button class="nav-item" id="theme-toggle" type="button">
+                <img class="ico" id="theme-icon" data-icon="moon" alt="">
+                <span class="nav-text" id="theme-label">Dark mode</span>
+            </button>
+
+            <div class="profile">
+                <div class="profile-avatar">M</div>
+                <div>
+                    <h4>My Workspace</h4>
+                    <p>Personal notebook</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">
+                <img class="ico" data-icon="menu" alt="">
+            </button>
+
+            <div class="breadcrumb">
+                Workspace <span>/</span>
+                <strong id="current-page">All Notes</strong>
+            </div>
+
+            <div class="top-actions">
+                <div class="search-box">
+                    <img class="ico" data-icon="search" alt="">
+                    <input type="search" id="search-input" placeholder="Search your thoughts..." aria-label="Search notes">
+                    <kbd id="kbd-hint">Ctrl K</kbd>
+                </div>
+
+                <button class="avatar" aria-label="Profile">M</button>
+            </div>
+
+        </header>
+
+        <section class="dashboard">
+
+            <div class="welcome-section">
+
+                <div class="welcome-text">
+                    <p class="date-label" id="today-date"></p>
+
+                    <h1>
+                        A space for<br>
+                        <span>your thoughts.</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        Collect ideas, organize your day,
+                        and keep the little things that matter.
+                    </p>
+
+                    <button class="create-button" id="create-btn">
+                        <img class="ico" data-icon="plus" data-tone="invert" alt="">
+                        Create a note
+                    </button>
+                </div>
+
+                <div class="welcome-art" aria-hidden="true">
+                    <div class="art-circle">
+                        <div class="art-paper">
+                            <div class="paper-line"></div>
+                            <div class="paper-line short"></div>
+                            <div class="paper-line"></div>
+                            <div class="paper-line medium"></div>
+                            <div class="paper-line short"></div>
+                            <div class="paper-flower">✻</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-green"><img class="ico" data-icon="notes" data-tone="dark" alt=""></div>
+                    <div>
+                        <p>Total Notes</p>
+                        <h2 id="total-stat">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-yellow"><img class="ico" data-icon="heart" data-tone="dark" alt=""></div>
+                    <div>
+                        <p>Favorites</p>
+                        <h2 id="favorite-stat">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue"><img class="ico" data-icon="pin" data-tone="dark" alt=""></div>
+                    <div>
+                        <p>Pinned Notes</p>
+                        <h2 id="pinned-stat">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <section class="notes-section">
+
+                <div class="notes-heading">
+                    <div>
+                        <p class="section-eyebrow">YOUR COLLECTION</p>
+                        <h2 id="section-title">All Notes</h2>
+                    </div>
+
+                    <div class="heading-actions">
+                        <button class="ghost-button danger" id="empty-trash" hidden>Empty trash</button>
+
+                        <select id="sort-select" aria-label="Sort notes">
+                            <option value="newest">Newest first</option>
+                            <option value="oldest">Oldest first</option>
+                            <option value="az">Alphabetical</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="notes-grid" id="notes-grid"></div>
+
+                <div class="pagination" id="pagination" hidden>
+                    <button id="prev-page">Previous</button>
+                    <span id="page-info"></span>
+                    <button id="next-page">Next</button>
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer>
+            <span>memoir.</span> Made for the thoughts that matter.
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="modal-overlay" id="editor-modal">
+    <div class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+        <div class="modal-header">
+            <div>
+                <p class="section-eyebrow">YOUR PERSONAL SPACE</p>
+                <h2 id="modal-title">Create a note</h2>
+            </div>
+            <button class="close-modal" id="close-modal" aria-label="Close">
+                <img class="ico" data-icon="x" alt="">
+            </button>
+        </div>
+
+        <label for="note-title">NOTE TITLE</label>
+        <input type="text" id="note-title" placeholder="Give your note a name..." maxlength="100" autocomplete="off">
+
+        <label for="note-content">YOUR THOUGHTS</label>
+        <textarea id="note-content" placeholder="Start writing here..." maxlength="5000"></textarea>
+        <div class="counter" id="counter">0 words · 0 / 5000</div>
+
+        <label>CATEGORY</label>
+        <div class="chips" role="radiogroup" aria-label="Category">
+            <label class="chip"><input type="radio" name="note-category" value="Personal" checked><span><i class="category-dot green"></i>Personal</span></label>
+            <label class="chip"><input type="radio" name="note-category" value="Study"><span><i class="category-dot yellow"></i>Study</span></label>
+            <label class="chip"><input type="radio" name="note-category" value="Work"><span><i class="category-dot blue"></i>Work</span></label>
+            <label class="chip"><input type="radio" name="note-category" value="Ideas"><span><i class="category-dot pink"></i>Ideas</span></label>
+        </div>
+
+        <div class="editor-footer">
+            <span class="hint">Ctrl / ⌘ + Enter to save</span>
+            <div class="modal-actions">
+                <button class="cancel-button" id="cancel-btn">Cancel</button>
+                <button class="create-button" id="save-note">Save Note</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal-overlay" id="confirm-modal">
+    <div class="editor-modal confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+        <h2 id="confirm-title">Are you sure?</h2>
+        <p id="confirm-text"></p>
+        <div class="modal-actions">
+            <button class="cancel-button" id="confirm-cancel">Cancel</button>
+            <button class="create-button danger-fill" id="confirm-ok">Delete</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
